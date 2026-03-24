@@ -11,6 +11,11 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        flipkart: {
+          blue: "#2874f0",
+          yellow: "#ff9f00",
+          bg: "#f1f3f6",
+        }
       },
     },
   },
