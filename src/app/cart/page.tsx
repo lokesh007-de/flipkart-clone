@@ -2,10 +2,12 @@
 
 import { useCartStore } from "@/lib/store";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Minus, Plus } from "lucide-react";
 
 export default function CartPage() {
   const { items, removeFromCart, updateQuantity, getTotalItems, getTotalPrice, getTotalMRP } = useCartStore();
+  const router = useRouter();
 
   const handleUpdate = (id: string, size: string | undefined, qty: number) => {
     if (qty > 0) {
@@ -95,7 +97,7 @@ export default function CartPage() {
             </div>
             
             <div className="border-t border-gray-200 p-4 bg-white flex justify-end sticky bottom-0 lg:static z-20 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
-               <button className="bg-[#fb641b] text-white px-10 py-4 font-bold rounded-sm text-lg shadow hover:bg-[#fb641b]/90 w-full sm:w-auto">
+               <button onClick={() => router.push('/checkout')} className="bg-[#fb641b] text-white px-10 py-4 font-bold rounded-sm text-lg shadow hover:bg-[#fb641b]/90 w-full sm:w-auto">
                  PLACE ORDER
                </button>
             </div>

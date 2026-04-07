@@ -2,7 +2,7 @@
 
 import { useCartStore } from "@/lib/store";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Check } from "lucide-react";
 
 export default function CheckoutPage() {
@@ -11,8 +11,13 @@ export default function CheckoutPage() {
   const [step, setStep] = useState(1);
   const [address, setAddress] = useState("");
 
+  useEffect(() => {
+    if (items.length === 0) {
+      router.push("/cart");
+    }
+  }, [items.length, router]);
+
   if (items.length === 0) {
-    router.push("/cart");
     return null;
   }
 
